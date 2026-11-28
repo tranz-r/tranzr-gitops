@@ -114,10 +114,6 @@ deployments:
   workerScheduler:
     e2eDataPurge:
       Enabled: true
-    # Migration backfill makes recent incomplete test quotes due for 1–3 reminder
-    # stages immediately; keep off on staging until intentional smoke.
-    quoteReminders:
-      Enabled: false
   notifications:
     enabled: true
 
