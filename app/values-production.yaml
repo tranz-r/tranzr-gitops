@@ -69,6 +69,13 @@ gatewayApi:
   enabled: true
   # Override nested keys here as needed, e.g. gateway.hostname, routes.api.hostname
 
+# OpenTelemetry export to in-cluster OpenObserve Collector Gateway (open-observe-system).
+observability:
+  enabled: true
+  otlpEndpoint: http://openobserve-collector-gateway-collector.open-observe-system.svc.cluster.local:4317
+  otlpProtocol: grpc
+  environment: production
+
 deployments:
   # Phonon-2 is the speech-inventory engine.
   phonon:
