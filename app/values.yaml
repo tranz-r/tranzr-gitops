@@ -48,15 +48,17 @@ features:
     openRouter:
       # OpenRouter provider service base URL.
       baseUrl: "https://openrouter.ai"
-      # Per-provider-request timeout in seconds (headers + body; VL inventory
-      # often needs >45s after DeepInfra returns 200 headers).
-      timeoutSeconds: 90
+      # Per-frame OpenRouter budget in seconds, headers + body combined (one timer).
+      # Must stay <= 55: the processor handler budget is 130s (VisionAnalysisTimeoutBudget),
+      # and the app refuses to start if this is higher.
+      timeoutSeconds: 55
       # Maximum generated output tokens per request (inventory JSON headroom; Instruct has no reasoning tax).
       maxTokens: 4000
       # Hard limit on provider response payload size (bytes).
       maxResponseBodyBytes: 262144
-      # Caps simultaneous per-image processor requests to OpenRouter.
-      maxConcurrentRequests: 4
+      # Caps simultaneous per-image processor requests to OpenRouter (hard max 8).
+      # 8 lets an 8-frame video run in one wave instead of two sequential waves.
+      maxConcurrentRequests: 8
     media:
       # Dedicated private Azure Blob container for Vision media.
       container: quote-media-vision

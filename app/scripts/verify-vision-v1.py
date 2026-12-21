@@ -212,10 +212,10 @@ PROD_SESSION_STARTUP_COMMENT = (
 
 OPENROUTER_BOUNDS = {
     "Vision__OpenRouter__BaseUrl": "https://openrouter.ai",
-    "Vision__OpenRouter__TimeoutSeconds": "45",
+    "Vision__OpenRouter__TimeoutSeconds": "55",
     "Vision__OpenRouter__MaxTokens": "2000",
     "Vision__OpenRouter__MaxResponseBodyBytes": "262144",
-    "Vision__OpenRouter__MaxConcurrentRequests": "4",
+    "Vision__OpenRouter__MaxConcurrentRequests": "8",
 }
 
 # Category-aware inference is on; candidate learning / admin review / manufacturer lookup stay dark.
@@ -2165,7 +2165,7 @@ def main() -> int:
         mut_failures = Failures()
         assert_processor(mut_failures, "mutation-concurrency", load_docs(wrong_render), activated=True)
         concurrency_rejected = any(
-            "Vision__OpenRouter__MaxConcurrentRequests" in msg and "== '4'" in msg
+            "Vision__OpenRouter__MaxConcurrentRequests" in msg and "== '8'" in msg
             for msg in mut_failures
         )
         failures.check(
