@@ -123,10 +123,10 @@ database:
 # Container images — bump movesVersion once for backend, worker, migrators, and notifications (same CI release)
 images:
   pullPolicy: IfNotPresent
-  movesVersion: "0.142.3"
+  movesVersion: "0.143.0"
   gateway:
     repository: ghcr.io/tranz-r/api-gateway
-    tag: "0.40.0"
+    tag: "0.41.0"
   movesServices:
     repository: ghcr.io/tranz-r/tranzr-moves-services
   movesWorker:
@@ -216,6 +216,8 @@ deployments:
         value: "https://admin.tranzrmoves.com"
       - name: Cors__AllowedOrigins__5
         value: "https://drivers.tranzrmoves.com"
+      - name: Cors__AllowedOrigins__6
+        value: "https://track.tranzrmoves.com"
 
     # Environment variables from External Secrets
     envFromSecrets:
