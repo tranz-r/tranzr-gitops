@@ -125,7 +125,7 @@ database:
 # Container images — bump movesVersion once for backend, worker, migrators, and notifications (same CI release)
 images:
   pullPolicy: IfNotPresent
-  movesVersion: "0.143.1"
+  movesVersion: "0.143.2"
   gateway:
     repository: ghcr.io/tranz-r/api-gateway
     tag: "0.41.0"
