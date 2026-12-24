@@ -1022,7 +1022,7 @@ volumeMounts:
 chatwoot:
   image:
     repository: chatwoot/chatwoot
-    tag: v4.15.1
+    tag: v4.21.0
   # Enable internal bundled Postgres & Redis
   postgresql:
     enabled: true
@@ -1038,7 +1038,7 @@ chatwoot:
 
   hooks:
     migrate:
-      hookAnnotation: "post-install,post-upgrade"
+      hookAnnotation: "post-install,pre-upgrade"
 
   # Reference to existing Kubernetes Secret that holds all environment variables.
   # This Secret should contain keys like:

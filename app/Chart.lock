@@ -1,6 +1,6 @@
 dependencies:
 - name: chatwoot
   repository: https://chatwoot.github.io/charts
-  version: 2.0.24
-digest: sha256:ead3a8a390037403cb575877c12fa619b15ff177218817e5c20ab71f11c85971
-generated: "2026-08-22T08:10:57.845402214+01:00"
+  version: 2.0.29
+digest: sha256:68c0922df95e171934844861efee77ba4d3c184788549ed9b8f3c6f199f59cb7
+generated: "2026-12-24T06:00:44.181017718Z"
