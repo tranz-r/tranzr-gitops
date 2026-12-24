@@ -217,7 +217,7 @@ jobs:
 chatwoot:
   hooks:
     migrate:
-      hookAnnotation: "pre-install,post-upgrade"
+      hookAnnotation: "post-install,pre-upgrade"
   serviceAccount:
     create: false
     name: trm-prod
